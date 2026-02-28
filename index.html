@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joyeux Anniversaire Tako Émilie</title>
+    <style>
+        :root {
+            --primary-red: #ff4d4d;
+            --soft-pink: #fff0f0;
+            --gold: #d4af37;
+            --emperor-purple: #6a1b9a; /* Violet pour l'Empereur Dai */
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            width: 100%;
+            overflow: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 100%);
+        }
+
+        /* --- ÉCRAN D'ACCUEIL --- */
+        #welcome-screen {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+            transition: opacity 0.8s ease;
+        }
+
+        .btn-cadeau {
+            padding: 20px 40px;
+            font-size: 1.5rem;
+            background-color: var(--primary-red);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s, background-color 0.3s;
+        }
+
+        .btn-cadeau:hover {
+            transform: scale(1.1);
+            background-color: #ff3333;
+        }
+
+        /* --- ÉCRAN DES CADEAUX --- */
+        #gift-screen {
+            display: none;
+            
+            
+            height: 100vh;
+            width: 100vw;
+            position: relative;
+            background: var(--soft-pink);
+        }
+
+        /* --- ANIMATION DES COEURS --- */
+        .heart {
+            position: absolute;
+            color: var(--primary-red);
+            font-size: 25px;
+            user-select: none;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* --- CARTE DE SOUHAITS --- */
+        #message-card {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            width: 70%; /* Réduit de 80% à 70% pour mieux voir les cœurs */
+            max-width: 400px; /* Réduit pour un aspect plus fin */
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+            text-align: center;
+            z-index: 10;
+            border: 2px solid var(--gold);
+            opacity: 0;
+        }
+
+        .show-card {
+            animation: popIn 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes popIn {
+            to {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 1;
+            }
+        }
+
+        h1 { color: var(--primary-red); margin-bottom: 15px; font-size: 1.8rem; }
+        p { line-height: 1.5; color: #444; font-size: 1rem; }
+        .highlight { font-weight: bold; color: var(--gold); }
+
+        /* --- MESSAGE EMPEREUR DAI --- */
+        .dai-message {
+            margin-top: 25px;
+            padding: 15px;
+            border-top: 2px dashed var(--emperor-purple);
+            background-color: #f3e5f5;
+            border-radius: 10px;
+            color: var(--emperor-purple);
+            font-style: italic;
+        }
+
+        .dai-signature {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="welcome-screen">
+        <button class="btn-cadeau" onclick="ouvrirCadeau()">Voir le cadeau 🎁</button>
+    </div>
+
+    <div id="gift-screen">
+        <div id="message-card">
+            <h1>Joyeux Anniversaire !</h1>
+            <p>Chère <span class="highlight">Tako Émilie</span>,</p>
+            <p>En ce jour exceptionnel, je te souhaite tout le bonheur du monde. Que cette nouvelle année t'apporte de la joie et de la réussite.</p>
+            
+            <div class="dai-message">
+                "Puisse ton règne sur cette nouvelle année être empreint de sagesse et de lumière. Que chaque jour soit une conquête vers le bonheur."
+                <span class="dai-signature">— Empereur Dai</span>
+            </div>
+            
+            <p style="margin-top: 15px; font-size: 0.9rem;">Profite de chaque instant ! 🎂✨
+            
+            j'espère que c'est ton vrais nom que j'ai utilisé 🥲</p>
+        </div>
+    </div>
+
+    <script>
+        function ouvrirCadeau() {
+            document.getElementById('welcome-screen').style.opacity = '0';
+            
+            setTimeout(() => {
+                document.getElementById('welcome-screen').style.display = 'none';
+                const giftScreen = document.getElementById('gift-screen');
+                giftScreen.style.display = 'block';
+                
+                for(let i = 0; i < 40; i++) {
+                    creerCoeur();
+                }
+
+                setTimeout(() => {
+                    document.getElementById('message-card').classList.add('show-card');
+                }, 500);
+            }, 800);
+        }
+
+        function creerCoeur() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            
+            let posX = Math.random() * 95;
+            let posY = Math.random() * 95;
+            
+            heart.style.left = posX + 'vw';
+            heart.style.top = posY + 'vh';
+            
+            document.getElementById('gift-screen').appendChild(heart);
+            animateFloating(heart);
+        }
+
+        function animateFloating(el) {
+            // VITESSE RÉDUITE : On passe de 1.5 à 0.4 max pour plus de douceur
+            let speedX = (Math.random() - 0.5) * 0.4;
+            let speedY = (Math.random() - 0.5) * 0.4;
+            let currentX = parseFloat(el.style.left);
+            let currentY = parseFloat(el.style.top);
+
+            function move() {
+                currentX += speedX;
+                currentY += speedY;
+
+                // Rebondissement sur les parois du body
+                if (currentX <= 0 || currentX >= 95) speedX *= -1;
+                if (currentY <= 0 || currentY >= 95) speedY *= -1;
+
+                el.style.left = currentX + 'vw';
+                el.style.top = currentY + 'vh';
+
+                requestAnimationFrame(move);
+            }
+            move();
+        }
+    </script>
+</body>
+</html>
